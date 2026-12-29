@@ -79,7 +79,7 @@
     }
     .home-bg{
       position:absolute;inset:0;z-index:0;
-      background:url('fondo.png') center center/cover no-repeat;
+      background:url('fondo.png') center center/cover no-repeat;background-image:image-set(url('assets/webp/fondo.webp') type('image/webp'),url('fondo.png') type('image/png'));
       filter:brightness(.38) saturate(.75);transform:scale(1.04);
     }
     .home-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(90,45,138,.15),transparent 70%),linear-gradient(180deg,rgba(8,8,12,.3) 0%,rgba(8,8,12,.2) 40%,rgba(8,8,12,.85) 85%,var(--dark) 100%);}
@@ -164,7 +164,7 @@
     .saga-btn:hover{background:var(--gold);color:var(--dark)}
 
     /* ══ SAGA DETAIL (libros de una saga) ══ */
-    .saga-detail{display:none}
+    .saga-detail{display:none;scroll-margin-top:calc(var(--topbar-h) + 1rem)}
     .saga-detail.active{display:block}
     .back-btn{
       display:inline-flex;align-items:center;gap:.5rem;
@@ -566,17 +566,107 @@
     .admin-delete{padding:.3rem .7rem;border:1px solid #c05050;background:rgba(192,80,80,.08);color:#c05050;font-family:'Cinzel',serif;font-size:.65rem;cursor:pointer;transition:all .2s}
     .admin-delete:hover{background:#c05050;color:#fff}
 
-    /* RESPONSIVO */
-    @media(max-width:900px){.autor-layout{grid-template-columns:1fr}}
-    @media(max-width:620px){
-      .home-nav-grid{grid-template-columns:repeat(2,1fr)}
-      .form-grid{grid-template-columns:1fr}
-      .nav-tabs{gap:0}.nav-tab{font-size:.56rem;padding:.3rem .45rem}
-      .admin-grid{grid-template-columns:1fr}
-      .home-author-img{display:none}
-      .books-grid{grid-template-columns:repeat(2,1fr)}
+    /* ══ PICTURE & IMAGE QUALITY ══ */
+    picture{display:contents}
+    .saga-cover picture,.book-cover picture,.char-img-wrap picture,.gal-item picture,.autor-img-wrap picture{display:block;width:100%;height:100%}
+    .rec-cover-wrap picture,.map-container picture,.world-map-container picture{display:flex;align-items:center;justify-content:center;width:100%}
+    img{max-width:100%;image-rendering:auto}
+
+    /* ══ AUTH CLOSE & HAMBURGER ══ */
+    .auth-close{position:absolute;top:.75rem;right:1rem;background:none;border:none;color:var(--gold);font-size:1.8rem;line-height:1;cursor:pointer;padding:.25rem .5rem;transition:color .2s}
+    .auth-close:hover{color:var(--gold-light)}
+    .topbar-actions{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+    .nav-menu-btn{display:none;align-items:center;justify-content:center;width:40px;height:38px;border:1px solid rgba(201,168,76,.35);background:rgba(201,168,76,.07);color:var(--gold);font-size:1.2rem;cursor:pointer;transition:all .2s;line-height:1}
+    .nav-menu-btn:hover,.nav-menu-btn.open{background:var(--gold);color:var(--dark)}
+
+    /* ══ PREVENIR OVERFLOW EN MÓVILES ══ */
+    html,body{max-width:100%;overflow-x:hidden}
+    #page-home{min-height:100vh;min-height:100dvh}
+    .sagas-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+    .polls-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+    .rec-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+    .news-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+    .ayuda-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+    .dl-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+    .social-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+
+    @media(hover:none){
+      .saga-cover img,.char-img-wrap img,.autor-img{filter:none}
     }
-    @media(max-width:420px){.books-grid{grid-template-columns:1fr}}
+
+    /* ══ TABLET (<= 1024px) ══ */
+    @media(max-width:1024px){
+      .nav-menu-btn{display:inline-flex}
+      .nav-tabs{
+        position:fixed;top:var(--topbar-h);left:0;right:0;
+        background:rgba(8,8,12,.98);backdrop-filter:blur(18px);
+        border-bottom:1px solid rgba(201,168,76,.25);
+        flex-direction:column;align-items:stretch;gap:0;
+        max-height:0;overflow:hidden;opacity:0;pointer-events:none;
+        transition:max-height .3s ease,opacity .25s ease;
+        z-index:999;padding:0;
+      }
+      .nav-tabs.open{
+        max-height:calc(100vh - var(--topbar-h));
+        max-height:calc(100dvh - var(--topbar-h));
+        overflow-y:auto;opacity:1;pointer-events:auto;
+        padding:.4rem 0 .9rem;
+      }
+      .nav-tab{
+        text-align:left;padding:.85rem 1.5rem;font-size:.76rem;
+        letter-spacing:.14em;border-bottom:1px solid rgba(201,168,76,.07);
+        min-height:44px;display:flex;align-items:center;
+      }
+      .nav-tab::after{display:none}
+      .page-inner{padding:3rem 1.5rem 4.5rem}
+      .autor-layout{grid-template-columns:260px 1fr;gap:2.5rem}
+      .map-container,.world-map-container{min-height:380px}
+    }
+
+    /* ══ TABLET PEQUEÑA (<= 900px) ══ */
+    @media(max-width:900px){
+      .autor-layout{grid-template-columns:1fr;gap:2.2rem}
+      .autor-img-wrap{max-width:300px;margin:0 auto;width:100%}
+    }
+
+    /* ══ MÓVIL (<= 620px) ══ */
+    @media(max-width:620px){
+      body{font-size:16px}
+      #topbar{padding:0 1rem}
+      .topbar-logo{font-size:.76rem}
+      .nav-auth-btn{font-size:.55rem;padding:.35rem .6rem;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+      .home-content{padding:4.5rem 1.1rem 2.5rem}
+      .home-eyebrow{letter-spacing:.22em;font-size:.62rem;margin-bottom:1rem}
+      .home-subtitle{letter-spacing:.14em;margin-bottom:1.8rem}
+      .home-nav-grid{grid-template-columns:repeat(2,1fr);gap:.6rem}
+      .home-nav-btn{padding:.8rem .4rem;font-size:.58rem;letter-spacing:.1em}
+      .home-nav-btn:last-child:nth-child(odd){grid-column:1/-1}
+      .page-inner{padding:2.2rem 1rem 3.5rem}
+      .page-header{margin-bottom:2rem}
+      .autor-stats{gap:.8rem}
+      .autor-stat-num{font-size:1.5rem}
+      .form-grid,.admin-grid{grid-template-columns:1fr}
+      .books-grid{grid-template-columns:repeat(2,1fr);gap:1rem}
+      .gallery-panel.active{grid-template-columns:repeat(2,1fr);gap:.75rem}
+      .char-row{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+      .char-card{width:100%}
+      .saga-sub-tabs,.gallery-tabs,.news-tabs,.ayuda-tabs{gap:.4rem;margin-bottom:1.8rem}
+      .saga-sub-tab,.gtab,.news-tab,.ayuda-tab{padding:.5rem .8rem;font-size:.6rem}
+      .map-container,.world-map-container{min-height:240px}
+      .comment-form,.poll-card,.concurso-card,.admin-section{padding:1.25rem}
+      .dl-card{padding:1.35rem}
+      .dl-qr-row{flex-direction:column;text-align:center}
+      .dl-qr-actions{justify-content:center}
+      .admin-item{flex-direction:column;align-items:flex-start}
+      .auth-modal{margin:1rem;padding:2rem 1.4rem;max-height:90vh;overflow-y:auto}
+      .micro-card-top{padding:1.25rem 1.25rem .8rem}
+      .micro-card-footer{padding:.8rem 1.25rem}
+      .lb-close{top:.8rem;right:1rem;min-width:44px;min-height:44px}
+    }
+
+    @media(max-width:390px){
+      .books-grid,.char-row,.gallery-panel.active{grid-template-columns:1fr}
+    }
   </style>
 </head>
 <body>
@@ -625,7 +715,7 @@
 <!-- TOPBAR -->
 <div id="topbar">
   <div class="topbar-logo" onclick="showPage('home')">Stan E.S.</div>
-  <div class="nav-tabs">
+  <div class="nav-tabs" id="navTabs">
     <button class="nav-tab" onclick="showPage('autor')">Autor</button>
     <button class="nav-tab" onclick="showPage('obras')">Obras</button>
     <button class="nav-tab" onclick="showPage('comentarios')">Comentarios</button>
@@ -637,7 +727,10 @@
     <button class="nav-tab" onclick="showPage('ayuda')">Ayuda a Escritores</button>
     <button class="nav-tab" id="adminTab" onclick="showPage('admin')" style="display:none;color:var(--gold);">&#9881; Admin</button>
   </div>
-  <button class="nav-auth-btn" id="navAuthBtn" onclick="openAuth()">Iniciar Sesi&#243;n</button>
+  <div class="topbar-actions">
+    <button class="nav-auth-btn" id="navAuthBtn" onclick="openAuth()">Iniciar Sesi&#243;n</button>
+    <button class="nav-menu-btn" id="navMenuBtn" onclick="toggleMobileMenu()" aria-label="Men&#250;" aria-expanded="false">&#9776;</button>
+  </div>
 </div>
 
 <!-- ══════════ HOME ══════════ -->
@@ -674,7 +767,7 @@
     </div>
     <div class="autor-layout">
       <div class="autor-img-wrap reveal">
-        <img class="autor-img" src="esstan1.jpeg" alt="Stan E.S." onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <picture><source srcset="assets/webp/esstan1.webp" type="image/webp"/><img class="autor-img" src="esstan1.jpeg" alt="Stan E.S." onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/></picture>
         <div class="autor-img-placeholder" style="display:none">Fotografía del autor</div>
         <div class="autor-img-frame"></div>
       </div>
@@ -723,7 +816,7 @@
         <!-- Saga 1 -->
         <div class="saga-card reveal" onclick="openSaga('gaia')">
           <div class="saga-cover">
-            <img src="Gaia0.png" alt="El Legado de Gaia" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <picture><source srcset="assets/webp/Gaia0.webp" type="image/webp"/><img src="Gaia0.png" alt="El Legado de Gaia" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/></picture>
             <div class="saga-cover-placeholder" style="display:none">El Legado de Gaia</div>
             <div class="saga-cover-shine"></div>
             <div class="saga-cover-title">El Legado de Gaia</div>
@@ -738,7 +831,7 @@
         <!-- Saga 2 -->
         <div class="saga-card reveal" onclick="openSaga('cronicas')">
           <div class="saga-cover">
-            <img src="Cronica0.png" alt="Crónicas de Tierras Desconocidas" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <picture><source srcset="assets/webp/Cronica0.webp" type="image/webp"/><img src="Cronica0.png" alt="Crónicas de Tierras Desconocidas" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/></picture>
             <div class="saga-cover-placeholder" style="display:none">Cr&#243;nicas de Tierras Desconocidas</div>
             <div class="saga-cover-shine"></div>
             <div class="saga-cover-title">Cr&#243;nicas de Tierras Desconocidas</div>
@@ -753,7 +846,7 @@
         <!-- Saga 3 -->
         <div class="saga-card reveal" onclick="openSaga('peter')">
           <div class="saga-cover">
-            <img src="Peter0.png" alt="Peter Knight" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <picture><source srcset="assets/webp/Peter0.webp" type="image/webp"/><img src="Peter0.png" alt="Peter Knight" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/></picture>
             <div class="saga-cover-placeholder" style="display:none">Peter Knight</div>
             <div class="saga-cover-shine"></div>
             <div class="saga-cover-title">Peter Knight</div>
@@ -768,7 +861,7 @@
         <!-- Saga 4 -->
         <div class="saga-card reveal" onclick="openSaga('tratos')">
           <div class="saga-cover">
-            <img src="Trato0.png" alt="Tratos" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+            <picture><source srcset="assets/webp/Trato0.webp" type="image/webp"/><img src="Trato0.png" alt="Tratos" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/></picture>
             <div class="saga-cover-placeholder" style="display:none">Tratos</div>
             <div class="saga-cover-shine"></div>
             <div class="saga-cover-title">Tratos</div>
@@ -802,31 +895,31 @@
       <div id="gaia-libros" class="sub-panel active">
         <div class="books-grid">
           <div class="book-card">
-            <div class="book-cover"><img src="Gaia1.png" alt="El Viaje" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="book-cover-placeholder" style="display:none"><span>El Legado de Gaia<br/>Libro I</span></div></div>
+            <div class="book-cover"><picture><source srcset="assets/webp/Gaia1.webp" type="image/webp"/><img src="Gaia1.png" alt="El Viaje" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/></picture><div class="book-cover-placeholder" style="display:none"><span>El Legado de Gaia<br/>Libro I</span></div></div>
             <div class="book-body"><div class="book-num">Libro I</div><div class="book-title">El Viaje</div><div class="book-desc">El continente tras el muro. El inicio de todo. Río, Amaya y Rayen huyen y descubren que el mundo es infinitamente más grande.</div><span class="book-status status-publicado">Publicado</span></div>
           </div>
           <div class="book-card">
-            <div class="book-cover"><img src="Gaia2.png" alt="Libro II" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="book-cover-placeholder" style="display:none"><span>El Legado de Gaia<br/>Libro II</span></div></div>
+            <div class="book-cover"><picture><source srcset="assets/webp/Gaia2.webp" type="image/webp"/><img src="Gaia2.png" alt="Libro II" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/></picture><div class="book-cover-placeholder" style="display:none"><span>El Legado de Gaia<br/>Libro II</span></div></div>
             <div class="book-body"><div class="book-num">Libro II</div><div class="book-title">Título por confirmar</div><div class="book-desc">La aventura continúa en Panasea. Las alianzas imposibles se forjan ante una amenaza común.</div><span class="book-status status-derechos">En espera de derechos</span></div>
           </div>
           <div class="book-card">
-            <div class="book-cover"><img src="Gaia3.png" alt="Libro III" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="book-cover-placeholder" style="display:none"><span>El Legado de Gaia<br/>Libro III</span></div></div>
+            <div class="book-cover"><picture><source srcset="assets/webp/Gaia3.webp" type="image/webp"/><img src="Gaia3.png" alt="Libro III" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/></picture><div class="book-cover-placeholder" style="display:none"><span>El Legado de Gaia<br/>Libro III</span></div></div>
             <div class="book-body"><div class="book-num">Libro III</div><div class="book-title">Título por confirmar</div><div class="book-desc">Las Abominaciones avanzan. El mapa del mundo cambia para siempre.</div><span class="book-status status-edicion">En edición</span></div>
           </div>
           <div class="book-card">
-            <div class="book-cover"><img src="Gaia4.png" alt="Libro IV" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="book-cover-placeholder" style="display:none"><span>El Legado de Gaia<br/>Libro IV</span></div></div>
+            <div class="book-cover"><picture><source srcset="assets/webp/Gaia4.webp" type="image/webp"/><img src="Gaia4.png" alt="Libro IV" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/></picture><div class="book-cover-placeholder" style="display:none"><span>El Legado de Gaia<br/>Libro IV</span></div></div>
             <div class="book-body"><div class="book-num">Libro IV</div><div class="book-title">Título por confirmar</div><div class="book-desc">El conflicto escala. Valhalla, el Olimpo y Khamet deben elegir.</div><span class="book-status status-correccion">Corrección</span></div>
           </div>
           <div class="book-card">
-            <div class="book-cover"><img src="Gaia5.png" alt="Libro V" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="book-cover-placeholder" style="display:none"><span>El Legado de Gaia<br/>Libro V</span></div></div>
+            <div class="book-cover"><picture><source srcset="assets/webp/Gaia5.webp" type="image/webp"/><img src="Gaia5.png" alt="Libro V" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/></picture><div class="book-cover-placeholder" style="display:none"><span>El Legado de Gaia<br/>Libro V</span></div></div>
             <div class="book-body"><div class="book-num">Libro V</div><div class="book-title">Título por confirmar</div><div class="book-desc">Secretos enterrados por siglos salen a la luz. La verdad sobre Gaia.</div><span class="book-status status-borrador">Borrador</span></div>
           </div>
           <div class="book-card">
-            <div class="book-cover"><img src="Gaia6.png" alt="Libro VI" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="book-cover-placeholder" style="display:none"><span>El Legado de Gaia<br/>Libro VI</span></div></div>
+            <div class="book-cover"><picture><source srcset="assets/webp/Gaia6.webp" type="image/webp"/><img src="Gaia6.png" alt="Libro VI" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/></picture><div class="book-cover-placeholder" style="display:none"><span>El Legado de Gaia<br/>Libro VI</span></div></div>
             <div class="book-body"><div class="book-num">Libro VI</div><div class="book-title">Título por confirmar</div><div class="book-desc">El camino hacia el desenlace se despeja con cada sacrificio.</div><span class="book-status status-por-escribir">Por escribir</span></div>
           </div>
           <div class="book-card">
-            <div class="book-cover"><img src="Gaia7.png" alt="Libro VII" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="book-cover-placeholder" style="display:none"><span>El Legado de Gaia<br/>Libro VII</span></div></div>
+            <div class="book-cover"><picture><source srcset="assets/webp/Gaia7.webp" type="image/webp"/><img src="Gaia7.png" alt="Libro VII" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/></picture><div class="book-cover-placeholder" style="display:none"><span>El Legado de Gaia<br/>Libro VII</span></div></div>
             <div class="book-body"><div class="book-num">Libro VII</div><div class="book-title">Título por confirmar</div><div class="book-desc">El libro final. El legado se completa.</div><span class="book-status status-por-escribir">Por escribir</span></div>
           </div>
         </div>
@@ -845,37 +938,37 @@
           <button class="gtab" onclick="showGallery('gaia-portadas',this)">Portadas</button>
         </div>
         <div id="gal-gaia-valhalla" class="gallery-panel active">
-          <div class="gal-item" onclick="openLb('Valhalla1.jpeg')"><img src="Valhalla1.jpeg" alt="Valhalla"/><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
-          <div class="gal-item" onclick="openLb('Valhalla2.png')"><img src="Valhalla2.png" alt="Valhalla"/><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
+          <div class="gal-item" onclick="openLb('Valhalla1.jpeg')"><picture><source srcset="assets/webp/Valhalla1.webp" type="image/webp"/><img src="Valhalla1.jpeg" alt="Valhalla" loading="lazy" decoding="async"/></picture><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
+          <div class="gal-item" onclick="openLb('Valhalla2.png')"><picture><source srcset="assets/webp/Valhalla2.webp" type="image/webp"/><img src="Valhalla2.png" alt="Valhalla" loading="lazy" decoding="async"/></picture><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
         </div>
         <div id="gal-gaia-ciudadela" class="gallery-panel">
-          <div class="gal-item" onclick="openLb('Ciudadela1.jpeg')"><img src="Ciudadela1.jpeg" alt="Ciudadela"/><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
-          <div class="gal-item" onclick="openLb('Ciudadela2.png')"><img src="Ciudadela2.png" alt="Ciudadela"/><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
+          <div class="gal-item" onclick="openLb('Ciudadela1.jpeg')"><picture><source srcset="assets/webp/Ciudadela1.webp" type="image/webp"/><img src="Ciudadela1.jpeg" alt="Ciudadela" loading="lazy" decoding="async"/></picture><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
+          <div class="gal-item" onclick="openLb('Ciudadela2.png')"><picture><source srcset="assets/webp/Ciudadela2.webp" type="image/webp"/><img src="Ciudadela2.png" alt="Ciudadela" loading="lazy" decoding="async"/></picture><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
         </div>
         <div id="gal-gaia-valle" class="gallery-panel">
-          <div class="gal-item" onclick="openLb('Valledeloscondenados1.jpeg')"><img src="Valledeloscondenados1.jpeg" alt="Valle"/><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
-          <div class="gal-item" onclick="openLb('Valle2.png')"><img src="Valle2.png" alt="Valle"/><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
+          <div class="gal-item" onclick="openLb('Valledeloscondenados1.jpeg')"><picture><source srcset="assets/webp/Valledeloscondenados1.webp" type="image/webp"/><img src="Valledeloscondenados1.jpeg" alt="Valle" loading="lazy" decoding="async"/></picture><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
+          <div class="gal-item" onclick="openLb('Valle2.png')"><picture><source srcset="assets/webp/Valle2.webp" type="image/webp"/><img src="Valle2.png" alt="Valle" loading="lazy" decoding="async"/></picture><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
         </div>
         <div id="gal-gaia-olimpo" class="gallery-panel">
-          <div class="gal-item" onclick="openLb('Olimpo1.jpeg')"><img src="Olimpo1.jpeg" alt="Olimpo"/><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
-          <div class="gal-item" onclick="openLb('Olimpo2.png')"><img src="Olimpo2.png" alt="Olimpo"/><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
+          <div class="gal-item" onclick="openLb('Olimpo1.jpeg')"><picture><source srcset="assets/webp/Olimpo1.webp" type="image/webp"/><img src="Olimpo1.jpeg" alt="Olimpo" loading="lazy" decoding="async"/></picture><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
+          <div class="gal-item" onclick="openLb('Olimpo2.png')"><picture><source srcset="assets/webp/Olimpo2.webp" type="image/webp"/><img src="Olimpo2.png" alt="Olimpo" loading="lazy" decoding="async"/></picture><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
         </div>
         <div id="gal-gaia-khamet" class="gallery-panel">
-          <div class="gal-item" onclick="openLb('Khamet1.jpeg')"><img src="Khamet1.jpeg" alt="Khamet"/><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
-          <div class="gal-item" onclick="openLb('Khamet2.png')"><img src="Khamet2.png" alt="Khamet"/><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
+          <div class="gal-item" onclick="openLb('Khamet1.jpeg')"><picture><source srcset="assets/webp/Khamet1.webp" type="image/webp"/><img src="Khamet1.jpeg" alt="Khamet" loading="lazy" decoding="async"/></picture><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
+          <div class="gal-item" onclick="openLb('Khamet2.png')"><picture><source srcset="assets/webp/Khamet2.webp" type="image/webp"/><img src="Khamet2.png" alt="Khamet" loading="lazy" decoding="async"/></picture><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
         </div>
         <div id="gal-gaia-inframundo" class="gallery-panel">
-          <div class="gal-item" onclick="openLb('Inframundo1.jpeg')"><img src="Inframundo1.jpeg" alt="Inframundo"/><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
-          <div class="gal-item" onclick="openLb('Inframundo2.png')"><img src="Inframundo2.png" alt="Inframundo"/><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
+          <div class="gal-item" onclick="openLb('Inframundo1.jpeg')"><picture><source srcset="assets/webp/Inframundo1.webp" type="image/webp"/><img src="Inframundo1.jpeg" alt="Inframundo" loading="lazy" decoding="async"/></picture><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
+          <div class="gal-item" onclick="openLb('Inframundo2.png')"><picture><source srcset="assets/webp/Inframundo2.webp" type="image/webp"/><img src="Inframundo2.png" alt="Inframundo" loading="lazy" decoding="async"/></picture><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
         </div>
         <div id="gal-gaia-resistencia" class="gallery-panel">
-          <div class="gal-item" onclick="openLb('Resistencia.jpeg')"><img src="Resistencia.jpeg" alt="Resistencia"/><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
+          <div class="gal-item" onclick="openLb('Resistencia.jpeg')"><picture><source srcset="assets/webp/Resistencia.webp" type="image/webp"/><img src="Resistencia.jpeg" alt="Resistencia" loading="lazy" decoding="async"/></picture><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
         </div>
         <div id="gal-gaia-still" class="gallery-panel">
-          <div class="gal-item" onclick="openLb('Castillostill2.png')"><img src="Castillostill2.png" alt="Castillo de Still"/><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
+          <div class="gal-item" onclick="openLb('Castillostill2.png')"><picture><source srcset="assets/webp/Castillostill2.webp" type="image/webp"/><img src="Castillostill2.png" alt="Castillo de Still" loading="lazy" decoding="async"/></picture><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
         </div>
         <div id="gal-gaia-portadas" class="gallery-panel">
-          <div class="gal-item" onclick="openLb('Portada.png')"><img src="Portada.png" alt="Portada I" onerror="this.parentElement.style.display='none'"/><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
+          <div class="gal-item" onclick="openLb('Portada.png')"><img src="Portada.png" alt="Portada I" onerror="this.parentElement.style.display='none'" loading="lazy" decoding="async"/><div class="gal-overlay"><span class="gal-zoom">&#8853;</span></div></div>
         </div>
       </div>
       <!-- Encuestas Gaia -->
@@ -923,24 +1016,24 @@
       <div id="gaia-personajes" class="sub-panel">
         <div class="chars-layout">
           <div class="char-row char-row-3">
-            <div class="char-card reveal"><div class="char-img-wrap"><img src="Rio.png" alt="Río" onerror="this.style.background='#1a1a26'"/><div class="char-img-overlay"></div><div class="char-name-badge"><span class="char-name">R&#237;o</span></div></div><div class="char-body">18 a&#241;os, marcado por ausencias que nadie supo explicarle. Cuando Reiner y las Sombras lo obligan a cruzar el Muro, R&#237;o no huye hacia el peligro&#8230; huye hacia las &#250;nicas respuestas que le quedan.</div></div>
-            <div class="char-card reveal"><div class="char-img-wrap"><img src="Amaya.png" alt="Amaya" onerror="this.style.background='#1a1a26'"/><div class="char-img-overlay"></div><div class="char-name-badge"><span class="char-name">Amaya</span></div></div><div class="char-body">Fan&#225;tica del anime y los c&#243;mics por fuera, guerrera brutal e instintiva por dentro. La mano derecha de R&#237;o no pide permiso para proteger a los suyos.</div></div>
-            <div class="char-card reveal"><div class="char-img-wrap"><img src="Rayen.png" alt="Rayen" onerror="this.style.background='#1a1a26'"/><div class="char-img-overlay"></div><div class="char-name-badge"><span class="char-name">Rayen</span></div></div><div class="char-body">Dulce, tranquila, aparentemente inofensiva. Rayen lleva un secreto tan pesado que ha aprendido a sonre&#237;r para no derrumbarse.</div></div>
+            <div class="char-card reveal"><div class="char-img-wrap"><picture><source srcset="assets/webp/Rio.webp" type="image/webp"/><img src="Rio.png" alt="Río" onerror="this.style.background='#1a1a26'" loading="lazy" decoding="async"/></picture><div class="char-img-overlay"></div><div class="char-name-badge"><span class="char-name">R&#237;o</span></div></div><div class="char-body">18 a&#241;os, marcado por ausencias que nadie supo explicarle. Cuando Reiner y las Sombras lo obligan a cruzar el Muro, R&#237;o no huye hacia el peligro&#8230; huye hacia las &#250;nicas respuestas que le quedan.</div></div>
+            <div class="char-card reveal"><div class="char-img-wrap"><picture><source srcset="assets/webp/Amaya.webp" type="image/webp"/><img src="Amaya.png" alt="Amaya" onerror="this.style.background='#1a1a26'" loading="lazy" decoding="async"/></picture><div class="char-img-overlay"></div><div class="char-name-badge"><span class="char-name">Amaya</span></div></div><div class="char-body">Fan&#225;tica del anime y los c&#243;mics por fuera, guerrera brutal e instintiva por dentro. La mano derecha de R&#237;o no pide permiso para proteger a los suyos.</div></div>
+            <div class="char-card reveal"><div class="char-img-wrap"><picture><source srcset="assets/webp/Rayen.webp" type="image/webp"/><img src="Rayen.png" alt="Rayen" onerror="this.style.background='#1a1a26'" loading="lazy" decoding="async"/></picture><div class="char-img-overlay"></div><div class="char-name-badge"><span class="char-name">Rayen</span></div></div><div class="char-body">Dulce, tranquila, aparentemente inofensiva. Rayen lleva un secreto tan pesado que ha aprendido a sonre&#237;r para no derrumbarse.</div></div>
           </div>
           <div class="char-row char-row-2">
-            <div class="char-card reveal"><div class="char-img-wrap"><img src="Reiner.png" alt="Reiner" onerror="this.style.background='#1a1a26'"/><div class="char-img-overlay"></div><div class="char-name-badge"><span class="char-name">Reiner</span></div></div><div class="char-body">General del ej&#233;rcito controlado por Las Siete Sombras. Cuando Stan desapareci&#243; llev&#225;ndose parte de esa verdad, Reiner decidi&#243; usarla para sus propios fines.</div></div>
-            <div class="char-card reveal"><div class="char-img-wrap"><img src="Rollo.png" alt="Rollo" onerror="this.style.background='#1a1a26'"/><div class="char-img-overlay"></div><div class="char-name-badge"><span class="char-name">Rollo</span></div></div><div class="char-body">Primer oficial de Reiner. Imbatible en combate, de mente afilada. Hay momentos en que la misi&#243;n y la conciencia no se&#241;alan en la misma direcci&#243;n.</div></div>
+            <div class="char-card reveal"><div class="char-img-wrap"><picture><source srcset="assets/webp/Reiner.webp" type="image/webp"/><img src="Reiner.png" alt="Reiner" onerror="this.style.background='#1a1a26'" loading="lazy" decoding="async"/></picture><div class="char-img-overlay"></div><div class="char-name-badge"><span class="char-name">Reiner</span></div></div><div class="char-body">General del ej&#233;rcito controlado por Las Siete Sombras. Cuando Stan desapareci&#243; llev&#225;ndose parte de esa verdad, Reiner decidi&#243; usarla para sus propios fines.</div></div>
+            <div class="char-card reveal"><div class="char-img-wrap"><picture><source srcset="assets/webp/Rollo.webp" type="image/webp"/><img src="Rollo.png" alt="Rollo" onerror="this.style.background='#1a1a26'" loading="lazy" decoding="async"/></picture><div class="char-img-overlay"></div><div class="char-name-badge"><span class="char-name">Rollo</span></div></div><div class="char-body">Primer oficial de Reiner. Imbatible en combate, de mente afilada. Hay momentos en que la misi&#243;n y la conciencia no se&#241;alan en la misma direcci&#243;n.</div></div>
           </div>
           <div class="char-row char-row-2">
-            <div class="char-card reveal"><div class="char-img-wrap"><img src="Draven.jpg" alt="Draven" onerror="this.style.background='#1a1a26'"/><div class="char-img-overlay"></div><div class="char-name-badge"><span class="char-name">Draven</span></div></div><div class="char-body">Hijo de un &#225;ngel y un demonio, Draven es exactamente lo que ambos mundos juraron que nunca deb&#237;a existir. Una Abominaci&#243;n.</div></div>
-            <div class="char-card reveal"><div class="char-img-wrap"><img src="Still.png" alt="Still" onerror="this.style.background='#1a1a26'"/><div class="char-img-overlay"></div><div class="char-name-badge"><span class="char-name">Still</span></div></div><div class="char-body">La leyenda. El ser m&#225;s poderoso de la creaci&#243;n, hijo de una diosa vikinga y un &#225;ngel de alto rango. Lo que &#233;l decida determinar&#225; el destino de todo lo que respira en Panasea.</div></div>
+            <div class="char-card reveal"><div class="char-img-wrap"><picture><source srcset="assets/webp/Draven.webp" type="image/webp"/><img src="Draven.jpg" alt="Draven" onerror="this.style.background='#1a1a26'" loading="lazy" decoding="async"/></picture><div class="char-img-overlay"></div><div class="char-name-badge"><span class="char-name">Draven</span></div></div><div class="char-body">Hijo de un &#225;ngel y un demonio, Draven es exactamente lo que ambos mundos juraron que nunca deb&#237;a existir. Una Abominaci&#243;n.</div></div>
+            <div class="char-card reveal"><div class="char-img-wrap"><picture><source srcset="assets/webp/Still.webp" type="image/webp"/><img src="Still.png" alt="Still" onerror="this.style.background='#1a1a26'" loading="lazy" decoding="async"/></picture><div class="char-img-overlay"></div><div class="char-name-badge"><span class="char-name">Still</span></div></div><div class="char-body">La leyenda. El ser m&#225;s poderoso de la creaci&#243;n, hijo de una diosa vikinga y un &#225;ngel de alto rango. Lo que &#233;l decida determinar&#225; el destino de todo lo que respira en Panasea.</div></div>
           </div>
         </div>
       </div>
       <!-- Mapa Gaia -->
       <div id="gaia-mapa" class="sub-panel">
         <div class="map-container">
-          <img src="Panasea.png" alt="Mapa de Panasea" onclick="openLb('Panasea.png')" style="cursor:zoom-in;width:100%;height:auto;max-height:680px;object-fit:contain;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <picture><source srcset="assets/webp/Panasea.webp" type="image/webp"/><img src="Panasea.png" alt="Mapa de Panasea" onclick="openLb('Panasea.png')" style="cursor:zoom-in;width:100%;height:auto;max-height:680px;object-fit:contain;display:block;" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='block'" loading="lazy" decoding="async"/></picture>
           <div class="map-placeholder" style="display:none"><p>&#127757; Sube <strong style="color:var(--gold)">Panasea.png</strong> al repositorio para ver el mapa.</p></div>
         </div>
         <div style="text-align:center;margin-top:.8rem"><p style="color:var(--text-dim);font-size:.78rem;font-style:italic">Haz clic en el mapa para verlo en pantalla completa.</p></div>
@@ -964,9 +1057,9 @@
       </div>
       <div id="cronicas-libros" class="sub-panel active">
         <div class="books-grid">
-          <div class="book-card"><div class="book-cover"><img src="Cronica1.png" alt="Crónicas I" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="book-cover-placeholder" style="display:none"><span>Cr&#243;nicas<br/>Libro I</span></div></div><div class="book-body"><div class="book-num">Libro I</div><div class="book-title">Título por confirmar</div><div class="book-desc">El primer paso hacia lo desconocido. El viaje que cambia todo.</div><span class="book-status status-borrador">Borrador</span></div></div>
-          <div class="book-card"><div class="book-cover"><img src="Cronica2.png" alt="Crónicas II" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="book-cover-placeholder" style="display:none"><span>Cr&#243;nicas<br/>Libro II</span></div></div><div class="book-body"><div class="book-num">Libro II</div><div class="book-title">Título por confirmar</div><div class="book-desc">Los territorios se vuelven más extraños. Las reglas cambian.</div><span class="book-status status-por-escribir">Por escribir</span></div></div>
-          <div class="book-card"><div class="book-cover"><img src="Cronica3.png" alt="Crónicas III" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="book-cover-placeholder" style="display:none"><span>Cr&#243;nicas<br/>Libro III</span></div></div><div class="book-body"><div class="book-num">Libro III</div><div class="book-title">Título por confirmar</div><div class="book-desc">El desenlace de la exploración. El mundo revelado en su totalidad.</div><span class="book-status status-por-escribir">Por escribir</span></div></div>
+          <div class="book-card"><div class="book-cover"><picture><source srcset="assets/webp/Cronica1.webp" type="image/webp"/><img src="Cronica1.png" alt="Crónicas I" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/></picture><div class="book-cover-placeholder" style="display:none"><span>Cr&#243;nicas<br/>Libro I</span></div></div><div class="book-body"><div class="book-num">Libro I</div><div class="book-title">Título por confirmar</div><div class="book-desc">El primer paso hacia lo desconocido. El viaje que cambia todo.</div><span class="book-status status-borrador">Borrador</span></div></div>
+          <div class="book-card"><div class="book-cover"><picture><source srcset="assets/webp/Cronica2.webp" type="image/webp"/><img src="Cronica2.png" alt="Crónicas II" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/></picture><div class="book-cover-placeholder" style="display:none"><span>Cr&#243;nicas<br/>Libro II</span></div></div><div class="book-body"><div class="book-num">Libro II</div><div class="book-title">Título por confirmar</div><div class="book-desc">Los territorios se vuelven más extraños. Las reglas cambian.</div><span class="book-status status-por-escribir">Por escribir</span></div></div>
+          <div class="book-card"><div class="book-cover"><img src="Cronica3.png" alt="Crónicas III" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/><div class="book-cover-placeholder" style="display:none"><span>Cr&#243;nicas<br/>Libro III</span></div></div><div class="book-body"><div class="book-num">Libro III</div><div class="book-title">Título por confirmar</div><div class="book-desc">El desenlace de la exploración. El mundo revelado en su totalidad.</div><span class="book-status status-por-escribir">Por escribir</span></div></div>
         </div>
       </div>
       <div id="cronicas-galeria" class="sub-panel"><div class="gallery-empty">&#128444; Galer&#237;a de Cr&#243;nicas pr&#243;ximamente.</div></div>
@@ -1005,11 +1098,11 @@
       </div>
       <div id="peter-libros" class="sub-panel active">
         <div class="books-grid">
-          <div class="book-card"><div class="book-cover"><img src="Peter1.png" alt="Peter I" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="book-cover-placeholder" style="display:none"><span>Peter Knight<br/>Libro I</span></div></div><div class="book-body"><div class="book-num">Libro I</div><div class="book-title">Título por confirmar</div><div class="book-desc">Un caballero que no pertenece a ningún bando forja su propio código de honor.</div><span class="book-status status-borrador">Borrador</span></div></div>
-          <div class="book-card"><div class="book-cover"><img src="Peter2.png" alt="Peter II" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="book-cover-placeholder" style="display:none"><span>Peter Knight<br/>Libro II</span></div></div><div class="book-body"><div class="book-num">Libro II</div><div class="book-title">Título por confirmar</div><div class="book-desc">Las alianzas se complican. Los enemigos tienen rostros conocidos.</div><span class="book-status status-por-escribir">Por escribir</span></div></div>
-          <div class="book-card"><div class="book-cover"><img src="Peter3.png" alt="Peter III" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="book-cover-placeholder" style="display:none"><span>Peter Knight<br/>Libro III</span></div></div><div class="book-body"><div class="book-num">Libro III</div><div class="book-title">Título por confirmar</div><div class="book-desc">El precio de mantenerse neutral en una guerra que exige lealtad.</div><span class="book-status status-por-escribir">Por escribir</span></div></div>
-          <div class="book-card"><div class="book-cover"><img src="Peter4.png" alt="Peter IV" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="book-cover-placeholder" style="display:none"><span>Peter Knight<br/>Libro IV</span></div></div><div class="book-body"><div class="book-num">Libro IV</div><div class="book-title">Título por confirmar</div><div class="book-desc">La verdad sobre el origen de Peter sale a la superficie.</div><span class="book-status status-por-escribir">Por escribir</span></div></div>
-          <div class="book-card"><div class="book-cover"><img src="Peter5.png" alt="Peter V" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="book-cover-placeholder" style="display:none"><span>Peter Knight<br/>Libro V</span></div></div><div class="book-body"><div class="book-num">Libro V</div><div class="book-title">Título por confirmar</div><div class="book-desc">El capítulo final del caballero solitario. Todo tiene un precio.</div><span class="book-status status-por-escribir">Por escribir</span></div></div>
+          <div class="book-card"><div class="book-cover"><picture><source srcset="assets/webp/Peter1.webp" type="image/webp"/><img src="Peter1.png" alt="Peter I" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/></picture><div class="book-cover-placeholder" style="display:none"><span>Peter Knight<br/>Libro I</span></div></div><div class="book-body"><div class="book-num">Libro I</div><div class="book-title">Título por confirmar</div><div class="book-desc">Un caballero que no pertenece a ningún bando forja su propio código de honor.</div><span class="book-status status-borrador">Borrador</span></div></div>
+          <div class="book-card"><div class="book-cover"><img src="Peter2.png" alt="Peter II" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/><div class="book-cover-placeholder" style="display:none"><span>Peter Knight<br/>Libro II</span></div></div><div class="book-body"><div class="book-num">Libro II</div><div class="book-title">Título por confirmar</div><div class="book-desc">Las alianzas se complican. Los enemigos tienen rostros conocidos.</div><span class="book-status status-por-escribir">Por escribir</span></div></div>
+          <div class="book-card"><div class="book-cover"><img src="Peter3.png" alt="Peter III" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/><div class="book-cover-placeholder" style="display:none"><span>Peter Knight<br/>Libro III</span></div></div><div class="book-body"><div class="book-num">Libro III</div><div class="book-title">Título por confirmar</div><div class="book-desc">El precio de mantenerse neutral en una guerra que exige lealtad.</div><span class="book-status status-por-escribir">Por escribir</span></div></div>
+          <div class="book-card"><div class="book-cover"><img src="Peter4.png" alt="Peter IV" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/><div class="book-cover-placeholder" style="display:none"><span>Peter Knight<br/>Libro IV</span></div></div><div class="book-body"><div class="book-num">Libro IV</div><div class="book-title">Título por confirmar</div><div class="book-desc">La verdad sobre el origen de Peter sale a la superficie.</div><span class="book-status status-por-escribir">Por escribir</span></div></div>
+          <div class="book-card"><div class="book-cover"><img src="Peter5.png" alt="Peter V" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/><div class="book-cover-placeholder" style="display:none"><span>Peter Knight<br/>Libro V</span></div></div><div class="book-body"><div class="book-num">Libro V</div><div class="book-title">Título por confirmar</div><div class="book-desc">El capítulo final del caballero solitario. Todo tiene un precio.</div><span class="book-status status-por-escribir">Por escribir</span></div></div>
         </div>
       </div>
       <div id="peter-galeria" class="sub-panel"><div class="gallery-empty">&#128444; Galer&#237;a de Peter Knight pr&#243;ximamente.</div></div>
@@ -1048,7 +1141,7 @@
       </div>
       <div id="tratos-libros" class="sub-panel active">
         <div class="books-grid">
-          <div class="book-card" style="max-width:250px"><div class="book-cover"><img src="Trato1.png" alt="Tratos" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="book-cover-placeholder" style="display:none"><span>Tratos<br/>Libro I</span></div></div><div class="book-body"><div class="book-num">Libro I</div><div class="book-title">Tratos</div><div class="book-desc">Cuando un pacto se firma con algo que no debería existir, las cláusulas tienen formas inesperadas. El precio del poder.</div><span class="book-status status-por-escribir">Por escribir</span></div></div>
+          <div class="book-card" style="max-width:250px"><div class="book-cover"><picture><source srcset="assets/webp/Trato1.webp" type="image/webp"/><img src="Trato1.png" alt="Tratos" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'" loading="lazy" decoding="async"/></picture><div class="book-cover-placeholder" style="display:none"><span>Tratos<br/>Libro I</span></div></div><div class="book-body"><div class="book-num">Libro I</div><div class="book-title">Tratos</div><div class="book-desc">Cuando un pacto se firma con algo que no debería existir, las cláusulas tienen formas inesperadas. El precio del poder.</div><span class="book-status status-por-escribir">Por escribir</span></div></div>
         </div>
       </div>
       <div id="tratos-galeria" class="sub-panel"><div class="gallery-empty">&#128444; Galer&#237;a de Tratos pr&#243;ximamente.</div></div>
@@ -1139,7 +1232,7 @@
       <!-- LAMENT OF A DEMON — mantenido del original -->
       <div class="rec-card reveal">
         <div class="rec-cover-wrap" onclick="openLb('Lament1.jpeg')">
-          <img src="Lament1.jpeg" alt="Lament of a Demon – El Legado" onerror="this.parentElement.style.background='var(--dark3)'"/>
+          <picture><source srcset="assets/webp/Lament1.webp" type="image/webp"/><img src="Lament1.jpeg" alt="Lament of a Demon – El Legado" onerror="this.parentElement.style.background='var(--dark3)'" loading="lazy" decoding="async"/></picture>
           <div class="rec-cover-shine"></div>
         </div>
         <div class="rec-body">
@@ -1263,7 +1356,7 @@
       <p style="color:var(--text-dim);font-size:.9rem;margin-top:1.2rem;font-style:italic">El universo compartido de las sagas de Stan E.S.</p>
     </div>
     <div class="world-map-container">
-      <img src="mapa1.png" alt="Mapa del Mundo" onclick="openLb('mapa1.png')" style="cursor:zoom-in;width:100%;height:auto;max-height:680px;object-fit:contain;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+      <picture><source srcset="assets/webp/mapa1.webp" type="image/webp"/><img src="mapa1.png" alt="Mapa del Mundo" onclick="openLb('mapa1.png')" style="cursor:zoom-in;width:100%;height:auto;max-height:680px;object-fit:contain;display:block;" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='block'" loading="lazy" decoding="async"/></picture>
       <div class="world-map-placeholder" style="display:none">
         <p>&#127757; El mapa del mundo de Stan E.S. llegar&#225; pronto.</p>
         <p style="font-size:.8rem">Aqu&#237; se mostrar&#225; el universo compartido de todas las sagas: Gaia, Cr&#243;nicas, Peter Knight y Tratos.</p>
@@ -1347,7 +1440,7 @@
       </div>
 
       <!-- Lista de microcuentos publicados -->
-      <div id="microcuentos-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:2rem;max-width:1100px;margin:0 auto;">
+      <div id="microcuentos-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:2rem;max-width:1100px;margin:0 auto;">
         <p style="color:var(--text-dim);font-style:italic;text-align:center;padding:2rem;grid-column:1/-1">Cargando microcuentos...</p>
       </div>
     </div>
@@ -1713,7 +1806,32 @@
 /* ═══ NAVEGACIÓN ═══ */
 var currentPage = null;
 
+function toggleMobileMenu() {
+  var tabs = document.getElementById('navTabs');
+  var btn = document.getElementById('navMenuBtn');
+  if(!tabs || !btn) return;
+  var isOpen = tabs.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+  btn.innerHTML = isOpen ? '&#215;' : '&#9776;';
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+function closeMobileMenu() {
+  var tabs = document.getElementById('navTabs');
+  var btn = document.getElementById('navMenuBtn');
+  if(tabs) tabs.classList.remove('open');
+  if(btn) {
+    btn.classList.remove('open');
+    btn.innerHTML = '&#9776;';
+    btn.setAttribute('aria-expanded', 'false');
+  }
+}
+document.addEventListener('click', function(e){
+  var topbar = document.getElementById('topbar');
+  if(topbar && !topbar.contains(e.target)) closeMobileMenu();
+});
+
 function showPage(id) {
+  closeMobileMenu();
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
   document.querySelectorAll('.home-nav-btn').forEach(function(b){ b.classList.remove('active-section'); });
   document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.remove('active'); });
@@ -1809,7 +1927,15 @@ function showGallery(id, btn) {
 
 function openLb(src) {
   if(!src) return;
-  document.getElementById('lb-img').src = src;
+  var lbImg = document.getElementById('lb-img');
+  var m = src.match(/^([^\/\\]+)\.(png|jpe?g)$/i);
+  if(m) {
+    lbImg.onerror = function(){ this.onerror = null; this.src = src; };
+    lbImg.src = 'assets/webp/' + m[1] + '.webp';
+  } else {
+    lbImg.onerror = null;
+    lbImg.src = src;
+  }
   document.getElementById('lightbox').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
