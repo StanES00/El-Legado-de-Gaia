@@ -9,7 +9,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
   <!-- QR Code -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
   <script>
@@ -25,7 +24,6 @@
     firebase.initializeApp(firebaseConfig);
     var db = firebase.database();
     var auth = firebase.auth();
-    var storage = firebase.storage();
   </script>
 
   <!-- SEO -->
@@ -535,30 +533,6 @@
     .admin-msg.err{color:#c05050;border:1px solid rgba(192,80,80,.3)}
     .admin-list{display:flex;flex-direction:column;gap:.8rem;margin-top:1rem}
 
-    /* ══ SCRIBA STORE ══ */
-    #page-scriba{background:radial-gradient(ellipse at 50% 0%,#252532 0%,var(--dark) 58%)}
-    .scriba-hero{max-width:980px;margin:0 auto 3rem;padding:3rem 1.5rem;text-align:center;border:1px solid rgba(190,195,205,.22);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));}
-    .scriba-mark{font-family:'Cinzel Decorative',serif;font-size:clamp(2.6rem,8vw,5rem);letter-spacing:.22em;color:#d9dce2;text-shadow:0 4px 25px #c8ceda33;margin:.6rem 0}
-    .scriba-sub{color:#c5c7ce;font-size:1.1rem;font-style:italic;max-width:650px;margin:0 auto 1.5rem;line-height:1.7}
-    .scriba-price{font-family:'Cinzel',serif;font-size:2.3rem;color:#e0e2e8;margin:1.2rem 0 .2rem}
-    .scriba-cta{display:inline-block;padding:.9rem 2rem;margin:.5rem;border:1px solid #c6cbd4;background:linear-gradient(135deg,#d9dce2,#9da3ad);color:#101116;text-decoration:none;font-family:'Cinzel',serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-    .scriba-cta.secondary{background:transparent;color:#d9dce2;border-color:#777e8a}
-    .scriba-trial{color:#b8bdc8;font-size:.84rem;margin-top:1rem}
-    .scriba-features{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:1000px;margin:2rem auto}
-    .scriba-feature{padding:1.4rem;border:1px solid rgba(190,195,205,.16);background:rgba(255,255,255,.025);text-align:left}
-    .scriba-feature b{display:block;color:#d5d8df;font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:.05em;margin-bottom:.55rem}
-    .scriba-feature p{color:var(--text-dim);font-size:.9rem;line-height:1.6}
-    .scriba-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:1000px;margin:1.5rem auto 3rem}
-    .scriba-shot{min-height:150px;border:1px solid rgba(190,195,205,.2);background:linear-gradient(135deg,#20222a,#111218);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#aeb4c0;text-align:center;padding:1rem}
-    .scriba-shot img{width:100%;height:100%;object-fit:cover;display:block}
-    .scriba-step{max-width:760px;margin:2rem auto;padding:1.5rem;border:1px solid rgba(201,168,76,.2);background:rgba(201,168,76,.035);color:var(--text-dim);line-height:1.8}
-    .scriba-step strong{color:var(--gold)}
-    .scriba-form{max-width:650px;margin:0 auto;padding:1.5rem;border:1px solid rgba(190,195,205,.2);background:rgba(255,255,255,.025)}
-    .scriba-form label{display:block;color:#cbd0d9;font-family:'Cinzel',serif;font-size:.7rem;margin:.8rem 0 .35rem}
-    .scriba-form input{width:100%;padding:.75rem;background:#0b0c11;border:1px solid #414550;color:#fff}
-    @media(max-width:760px){.scriba-features{grid-template-columns:1fr 1fr}.scriba-gallery{grid-template-columns:1fr}.scriba-hero{padding:2rem 1rem}}
-    @media(max-width:480px){.scriba-features{grid-template-columns:1fr}}
-
     /* ══ DESCARGAS ══ */
     .dl-empty{text-align:center;padding:4rem 2rem;border:1px dashed rgba(201,168,76,.18);color:var(--text-dim);font-style:italic}
     .dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;max-width:1100px;margin:0 auto}
@@ -750,7 +724,6 @@
     <button class="nav-tab" onclick="showPage('mapa')">Mapa del Mundo</button>
     <button class="nav-tab" onclick="showPage('noticias')">Noticias</button>
     <button class="nav-tab" onclick="showPage('descargas')">Descargas</button>
-    <button class="nav-tab" onclick="showPage('scriba')">SCRIBA</button>
     <button class="nav-tab" onclick="showPage('ayuda')">Ayuda a Escritores</button>
     <button class="nav-tab" id="adminTab" onclick="showPage('admin')" style="display:none;color:var(--gold);">&#9881; Admin</button>
   </div>
@@ -779,7 +752,6 @@
       <button class="home-nav-btn" id="btn-mapa"         onclick="showPage('mapa')"><span class="home-nav-icon">&#127757;</span>Mapa del Mundo</button>
       <button class="home-nav-btn" id="btn-noticias"     onclick="showPage('noticias')"><span class="home-nav-icon">&#128240;</span>Noticias</button>
       <button class="home-nav-btn" id="btn-descargas"    onclick="showPage('descargas')"><span class="home-nav-icon">&#11015;&#65039;</span>Descargas</button>
-      <button class="home-nav-btn" id="btn-scriba" onclick="showPage('scriba')"><span class="home-nav-icon">&#9998;</span>SCRIBA</button>
       <button class="home-nav-btn" id="btn-ayuda"        onclick="showPage('ayuda')"><span class="home-nav-icon">&#128221;</span>Ayuda Escritores</button>
     </div>
   </div>
@@ -1658,61 +1630,6 @@
 </div>
 
 <!-- ══════════ ADMIN ══════════ -->
-<!-- ══════════ SCRIBA ══════════ -->
-<div id="page-scriba" class="page">
-  <div class="page-inner">
-    <div class="page-header"><p class="page-label">&#10022; Herramientas para escritores &#10022;</p><h2 class="page-title">Un estudio completo para tu obra</h2><div class="page-rule"></div></div>
-    <section class="scriba-hero">
-      <div class="scriba-mark">SCRIBA</div>
-      <p style="font-family:'Cinzel',serif;letter-spacing:.18em;color:#bfc4ce;text-transform:uppercase;font-size:.72rem;">Estudio de Manuscritos</p>
-      <p class="scriba-sub">Tu universo literario, organizado. Escribe, desarrolla personajes, construye relaciones y prepara tu manuscrito para el mundo editorial desde un solo lugar.</p>
-      <div class="scriba-price">US$12</div><p style="color:#bfc4ce;font-size:.8rem;">Licencia completa · Pago único · De por vida</p>
-      <a id="scriba-download" class="scriba-cta" href="#" style="display:none" target="_blank" rel="noopener">Descargar versión gratuita</a>
-      <button class="scriba-cta secondary" id="scriba-buy" onclick="openScribaPurchase()">Comprar licencia completa</button>
-      <p class="scriba-trial">Prueba gratuita sin vencimiento: 1 proyecto y hasta 3 capítulos. Puedes seguir editándolos y guardándolos.</p>
-      <p id="scriba-version" style="color:#858b98;font-size:.72rem;margin-top:.7rem;"></p>
-    </section>
-    <div class="page-header"><p class="page-label">&#10022; Todo tu proceso creativo &#10022;</p><h2 class="page-title">Más que un editor de textos</h2><div class="page-rule"></div></div>
-    <div class="scriba-features">
-      <article class="scriba-feature"><b>&#128218; Biblioteca de manuscritos</b><p>Organiza tus proyectos por separado y mantén cada libro con su propia información, capítulos y recursos.</p></article>
-      <article class="scriba-feature"><b>&#128196; Maquetación automática</b><p>Prepara la presentación de tu manuscrito con formatos y parámetros editoriales configurables.</p></article>
-      <article class="scriba-feature"><b>&#128161; Recomendaciones por género</b><p>Accede con un clic a orientaciones y formatos según el género literario de tu obra.</p></article>
-      <article class="scriba-feature"><b>&#169; Páginas legales</b><p>Consulta modelos de referencia para créditos, derechos y páginas preliminares de tu libro.</p></article>
-      <article class="scriba-feature"><b>&#9997; Dossier para editoriales</b><p>Prepara cartas, sinopsis, biografía, propuesta editorial y documentación para presentar tu manuscrito.</p></article>
-      <article class="scriba-feature"><b>&#10070; Signos de acceso directo</b><p>Inserta signos tipográficos desde la barra de escritura y consulta su uso y descripción.</p></article>
-      <article class="scriba-feature"><b>&#128100; Fichas de personajes</b><p>Consulta las fichas de tus personajes mientras escribes para recordar sus características y antecedentes.</p></article>
-      <article class="scriba-feature"><b>&#127795; Árbol de personajes</b><p>Visualiza vínculos y relaciones entre personajes y construye genealogías para tu universo narrativo.</p></article>
-      <article class="scriba-feature"><b>&#128221; Notas, conflictos y secretos</b><p>Registra ideas, tensiones, secretos y detalles que necesitas mantener presentes durante la escritura.</p></article>
-      <article class="scriba-feature"><b>&#128264; Lector de voz</b><p>Escucha la vista previa de tu manuscrito y revisa el ritmo y la fluidez de tus textos.</p></article>
-      <article class="scriba-feature"><b>&#128190; Guardado y exportación</b><p>Guarda tu avance, exporta tus manuscritos y conserva copias de seguridad locales.</p></article>
-      <article class="scriba-feature"><b>&#9729; Copia sincronizada</b><p>Respalda tus archivos en una carpeta de Google Drive, OneDrive o Dropbox instalada en tu PC.</p></article>
-    </div>
-    <div class="page-header"><p class="page-label">&#10022; Conoce la aplicación &#10022;</p><h2 class="page-title">SCRIBA por dentro</h2><div class="page-rule"></div><p style="color:var(--text-dim);font-style:italic">Capturas reales de la aplicación.</p></div>
-    <div class="scriba-gallery"><div class="scriba-shot" id="scriba-shot-1">Captura de la biblioteca</div><div class="scriba-shot" id="scriba-shot-2">Captura del editor</div><div class="scriba-shot" id="scriba-shot-3">Captura de herramientas y personajes</div></div>
-    <div class="scriba-step"><strong>Versión gratuita:</strong> descarga SCRIBA y crea un proyecto con hasta tres capítulos. No hay fecha de caducidad. Al llegar al límite podrás seguir abriendo, leyendo, editando y guardando esos capítulos. Para crear un cuarto capítulo o un segundo proyecto, necesitarás la licencia completa.</div>
-    <div class="page-header"><p class="page-label">&#10022; Compra segura &#10022;</p><h2 class="page-title">Adquiere tu licencia</h2><div class="page-rule"></div></div>
-    <div class="scriba-step"><strong>Transferencia bancaria a BancoEstado · CuentaRUT.</strong><br>La compra se valida manualmente. Después de comprobar el abono en la cuenta, se prepara tu licencia y se envía al correo indicado. El comprobante por sí solo no activa el programa.</div>
-  </div>
-  <div class="page-footer"><p class="ft">SCRIBA</p><p>Estudio de Manuscritos · Stan E.S.</p></div>
-</div>
-
-<div id="scriba-purchase-modal" class="auth-overlay" style="display:none;z-index:10020;">
-  <div class="auth-modal" style="max-width:520px;max-height:92vh;overflow:auto;">
-    <button class="auth-close" onclick="closeScribaPurchase()">&#215;</button>
-    <p class="page-label">Licencia SCRIBA</p><h2 style="font-family:'Cinzel',serif;color:var(--gold);margin-bottom:1rem;">US$12 · Pago único</h2>
-    <div class="scriba-form">
-      <label for="scriba-buyer-email">Tu correo electrónico</label><input id="scriba-buyer-email" type="email" placeholder="nombre@correo.com" required>
-      <label for="scriba-buyer-device">Código de equipo (aparece en SCRIBA al alcanzar el límite)</label><input id="scriba-buyer-device" type="text" placeholder="XXXX-XXXX-XXXX" required>
-      <p style="color:var(--text-dim);font-size:.83rem;line-height:1.6;margin:1rem 0;">Los datos de transferencia se mostrarán cuando el administrador configure la CuentaRUT. Una vez realizada la transferencia, envía el comprobante. Tu compra quedará pendiente hasta que se verifique el abono.</p>
-      <div id="scriba-bank-details" style="color:#d6d9df;line-height:1.8;"></div>
-      <label for="scriba-receipt">Comprobante de transferencia (imagen o PDF)</label><input id="scriba-receipt" type="file" accept="image/*,application/pdf">
-      <button class="admin-btn" style="margin-top:1rem;width:100%;" onclick="submitScribaOrder()">Enviar solicitud de compra</button>
-      <div id="scriba-order-msg" class="admin-msg"></div>
-    </div>
-    <button class="admin-btn" onclick="closeScribaPurchase()" style="margin-top:1rem;">Cerrar</button>
-  </div>
-</div>
-
 <!-- ══════════ DESCARGAS ══════════ -->
 <div id="page-descargas" class="page">
   <div class="page-inner">
@@ -1740,27 +1657,6 @@
 <div id="page-admin" class="page">
   <div class="page-inner">
     <div class="page-header"><p class="page-label">&#9881; Panel de Administrador</p><h2 class="page-title">Administrar Sitio</h2><div class="page-rule"></div></div>
-    <div class="admin-section">
-      <h3>&#9998; Administrar producto SCRIBA</h3>
-      <div class="dl-help-box" style="margin-bottom:1rem;padding:1rem;background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.18);"><p><strong style="color:var(--gold)">Publicación:</strong> desde aquí puedes subir el instalador gratuito y las capturas. Firebase Storage debe tener aplicadas las reglas de seguridad incluidas en el paquete de entrega. La descarga del instalador será pública; los comprobantes permanecerán privados.</p></div>
-      <div class="admin-grid">
-        <div class="admin-field"><label>Versión publicada</label><input id="scriba-admin-version" placeholder="1.8.0"></div>
-        <div class="admin-field"><label>Precio en pesos chilenos (CLP)</label><input id="scriba-admin-price-clp" type="number" min="0" placeholder="Equivalente local de US$12"></div>
-        <div class="admin-field"><label>Titular CuentaRUT</label><input id="scriba-bank-holder" placeholder="Nombre del titular"></div>
-        <div class="admin-field"><label>RUT del titular</label><input id="scriba-bank-rut" placeholder="RUT"></div>
-        <div class="admin-field"><label>Número CuentaRUT</label><input id="scriba-bank-number" placeholder="Número de cuenta"></div>
-        <div class="admin-field"><label>Correo asociado / contacto</label><input id="scriba-bank-email" type="email" placeholder="correo de contacto"></div>
-        <div class="admin-field full"><label>Instrucciones adicionales de transferencia</label><textarea id="scriba-bank-note" placeholder="Indica el concepto o referencia que debe incluir el comprador."></textarea></div>
-        <div class="admin-field"><label>Instalador SCRIBA (.EXE o .ZIP)</label><input id="scriba-installer-file" type="file" accept=".exe,.zip,application/zip,application/x-msdownload"></div>
-        <div class="admin-field"><label>Captura 1 — Biblioteca</label><input id="scriba-image-1" type="file" accept="image/*"></div>
-        <div class="admin-field"><label>Captura 2 — Editor</label><input id="scriba-image-2" type="file" accept="image/*"></div>
-        <div class="admin-field"><label>Captura 3 — Herramientas</label><input id="scriba-image-3" type="file" accept="image/*"></div>
-      </div>
-      <button class="admin-btn" onclick="saveScribaSettings()" style="margin-top:1rem;">Guardar configuración SCRIBA</button>
-      <div class="admin-msg" id="scriba-admin-msg"></div>
-      <div class="admin-list" id="scriba-orders-list"><p style="color:var(--text-dim)">Solicitudes de compra: carga pendiente.</p></div>
-    </div>
-
 
     <!-- ══ ADMIN: NUEVA OBRA ══ -->
     <div class="admin-section">
@@ -1907,88 +1803,6 @@
 
 <!-- ══════════════════════════════════════ SCRIPTS ══════════════════════════════════════ -->
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-
-/* ═══ SCRIBA: TIENDA Y ADMINISTRACIÓN ═══ */
-var scribaProductConfig = {};
-var SCRIBA_ADMIN = 'escritor.stan.e.s@gmail.com';
-function scribaIsAdmin(){return !!(auth.currentUser&&auth.currentUser.email&&auth.currentUser.email.toLowerCase()===SCRIBA_ADMIN);}
-function loadScribaProduct(){
-  db.ref('scriba/config').once('value').then(function(s){
-    scribaProductConfig=s.val()||{};
-    var dl=document.getElementById('scriba-download');
-    if(scribaProductConfig.installerUrl){dl.href=scribaProductConfig.installerUrl;dl.style.display='inline-block';}
-    else{dl.style.display='none';}
-    document.getElementById('scriba-version').textContent=scribaProductConfig.version?'Versión '+scribaProductConfig.version:'';
-    [1,2,3].forEach(function(n){var box=document.getElementById('scriba-shot-'+n),url=scribaProductConfig['image'+n];if(url&&box)box.innerHTML='<img src="'+escHtml(url)+'" alt="Captura de SCRIBA '+n+'">';});
-    var price=scribaProductConfig.priceClp?Number(scribaProductConfig.priceClp).toLocaleString('es-CL')+' CLP (referencia)':'equivalente a US$12 en pesos chilenos';
-    document.querySelectorAll('.scriba-price').forEach(function(e){e.textContent='US$12';});
-    var details=document.getElementById('scriba-bank-details');
-    if(details){details.innerHTML=scribaProductConfig.bankNumber?'<strong>BancoEstado · CuentaRUT</strong><br>Titular: '+escHtml(scribaProductConfig.bankHolder||'')+'<br>RUT: '+escHtml(scribaProductConfig.bankRut||'')+'<br>Cuenta: '+escHtml(scribaProductConfig.bankNumber)+'<br>Correo: '+escHtml(scribaProductConfig.bankEmail||'')+'<br>Monto: '+price+'<br>'+escHtml(scribaProductConfig.bankNote||''):'Los datos bancarios aún no han sido publicados. Vuelve a consultar más tarde.';}
-  }).catch(function(e){console.warn('No se pudo cargar la ficha SCRIBA',e);});
-}
-function openScribaPurchase(){loadScribaProduct();document.getElementById('scriba-purchase-modal').style.display='flex';}
-function closeScribaPurchase(){document.getElementById('scriba-purchase-modal').style.display='none';}
-function scribaMsg(id,text,ok){var e=document.getElementById(id);e.textContent=text;e.className='admin-msg '+(ok?'ok':'err');e.style.display='block';}
-function uploadScribaFile(file,path,publicDownload){return storage.ref(path).put(file).then(function(s){return publicDownload===false?path:s.ref.getDownloadURL();});}
-async function saveScribaSettings(){
-  if(!scribaIsAdmin()){scribaMsg('scriba-admin-msg','Debes iniciar sesión como administrador.',false);return;}
-  var msg=document.getElementById('scriba-admin-msg');msg.style.display='block';msg.className='admin-msg';msg.textContent='Guardando archivos y configuración…';
-  try{
-    var cfg={version:document.getElementById('scriba-admin-version').value.trim(),priceClp:document.getElementById('scriba-admin-price-clp').value,
-      bankHolder:document.getElementById('scriba-bank-holder').value.trim(),bankRut:document.getElementById('scriba-bank-rut').value.trim(),bankNumber:document.getElementById('scriba-bank-number').value.trim(),bankEmail:document.getElementById('scriba-bank-email').value.trim(),bankNote:document.getElementById('scriba-bank-note').value.trim()};
-    var installer=document.getElementById('scriba-installer-file').files[0];
-    if(installer)cfg.installerUrl=await uploadScribaFile(installer,'scriba/public/instalador/'+Date.now()+'-'+installer.name);
-    for(var n=1;n<=3;n++){var f=document.getElementById('scriba-image-'+n).files[0];if(f)cfg['image'+n]=await uploadScribaFile(f,'scriba/public/capturas/'+n+'-'+Date.now()+'-'+f.name);}
-    await db.ref('scriba/config').update(cfg);scribaProductConfig=Object.assign({},scribaProductConfig,cfg);msg.className='admin-msg ok';msg.textContent='Configuración SCRIBA guardada correctamente.';loadScribaProduct();
-  }catch(e){msg.className='admin-msg err';msg.textContent='No se pudo guardar. Revisa las reglas de Firebase Storage y Database: '+e.message;}
-}
-async function submitScribaOrder(){
-  var email=document.getElementById('scriba-buyer-email').value.trim(),device=document.getElementById('scriba-buyer-device').value.trim(),file=document.getElementById('scriba-receipt').files[0];
-  if(!/^\S+@\S+\.\S+$/.test(email)){scribaMsg('scriba-order-msg','Escribe un correo electrónico válido.',false);return;}
-  if(!/^[A-Z0-9]{4}(?:-[A-Z0-9]{4}){2}$/.test(device)){scribaMsg('scriba-order-msg','Escribe el código de equipo que muestra SCRIBA.',false);return;}
-  if(!file){scribaMsg('scriba-order-msg','Adjunta el comprobante de transferencia.',false);return;}
-  if(file.size>5*1024*1024){scribaMsg('scriba-order-msg','El comprobante no puede superar 5 MB.',false);return;}
-  try{
-    if(!auth.currentUser)await auth.signInAnonymously();
-    var ref=db.ref('scriba/pedidos').push(),id=ref.key;
-    var receiptPath='scriba/recibos/'+id+'/'+Date.now()+'-'+file.name;
-    await uploadScribaFile(file,receiptPath,false);
-    await ref.set({email:email,equipo:device,uid:auth.currentUser.uid,receiptPath:receiptPath,receiptName:file.name,createdAt:firebase.database.ServerValue.TIMESTAMP,status:'pendiente',priceUSD:12,priceCLP:Number(scribaProductConfig.priceClp)||null});
-    scribaMsg('scriba-order-msg','Solicitud enviada. Tu compra queda pendiente de revisión manual. No recibirás la licencia hasta que se confirme el abono en BancoEstado.',true);
-    document.getElementById('scriba-receipt').value='';
-  }catch(e){scribaMsg('scriba-order-msg','No se pudo enviar la solicitud. Puede faltar habilitar el acceso anónimo o configurar las reglas de Firebase: '+e.message,false);}
-}
-function loadScribaAdmin(){
-  if(!scribaIsAdmin())return;
-  db.ref('scriba/config').once('value').then(function(s){var c=s.val()||{};scribaProductConfig=c;
-    var map={'version':'scriba-admin-version','priceClp':'scriba-admin-price-clp','bankHolder':'scriba-bank-holder','bankRut':'scriba-bank-rut','bankNumber':'scriba-bank-number','bankEmail':'scriba-bank-email','bankNote':'scriba-bank-note'};
-    Object.keys(map).forEach(function(k){var e=document.getElementById(map[k]);if(e)e.value=c[k]||'';});
-  });
-  db.ref('scriba/pedidos').orderByChild('createdAt').limitToLast(50).on('value',function(s){var list=document.getElementById('scriba-orders-list');if(!list)return;list.innerHTML='';var vals=[];s.forEach(function(x){vals.push({id:x.key,...x.val()});});vals.reverse();
-    if(!vals.length){list.innerHTML='<p style="color:var(--text-dim)">Todavía no hay solicitudes de compra.</p>';return;}
-    vals.forEach(function(o){var div=document.createElement('div');div.className='admin-item';var info=document.createElement('div');info.className='admin-item-info';var title=document.createElement('div');title.className='admin-item-title';title.textContent=o.email||'Sin correo';var sub=document.createElement('div');sub.className='admin-item-sub';sub.textContent='Equipo '+(o.equipo||'sin código')+' · Pedido '+o.id+' · '+(o.status||'pendiente')+' · '+(o.createdAt?new Date(o.createdAt).toLocaleString('es-CL'):'');info.append(title,sub);var actions=document.createElement('div');actions.className='admin-item-actions';var receipt=document.createElement('button');receipt.className='admin-approve';receipt.textContent='Ver comprobante';receipt.onclick=function(){openScribaReceipt(o.receiptPath)};var review=document.createElement('button');review.className='admin-approve';review.textContent='Aprobar / enviar licencia';review.onclick=function(){adminReviewScribaOrder(o.id,o.email||'')};var reject=document.createElement('button');reject.className='admin-delete';reject.textContent='Rechazar';reject.onclick=function(){adminRejectScribaOrder(o.id)};actions.append(receipt,review,reject);div.append(info,actions);list.append(div);});
-  });
-}
-async function openScribaReceipt(path){if(!scribaIsAdmin())return;try{var url=await storage.ref(path).getDownloadURL();window.open(url,'_blank','noopener');}catch(e){alert('No se pudo abrir el comprobante: '+e.message);}}
-async function adminRejectScribaOrder(id){
-  if(!scribaIsAdmin())return;
-  var reason=prompt('Motivo del rechazo (se guardará en el registro):');
-  if(reason===null)return;
-  try{await db.ref('scriba/pedidos/'+id).update({status:'rechazado',rejectionReason:reason.trim(),rejectedAt:firebase.database.ServerValue.TIMESTAMP,rejectedBy:auth.currentUser.email});}
-  catch(e){alert('No se pudo rechazar la solicitud: '+e.message);}
-}
-async function adminReviewScribaOrder(id,email){
-  if(!scribaIsAdmin())return;
-  var pedido=(await db.ref('scriba/pedidos/'+id).once('value')).val()||{};
-  var key=prompt('Verifica primero el abono en BancoEstado. Genera una clave firmada para el equipo '+(pedido.equipo||'SIN CÓDIGO')+' y pégala aquí:');
-  if(!key)return;
-  try{await db.ref('scriba/pedidos/'+id).update({status:'aprobado',license:key,approvedAt:firebase.database.ServerValue.TIMESTAMP,approvedBy:auth.currentUser.email});
-    var download=scribaProductConfig.installerUrl||'Enlace de descarga pendiente de configuración';
-    var body='Hola. Tu transferencia fue verificada y tu compra de SCRIBA ha sido aprobada.\n\nTu clave de licencia es: '+key+'\n\nDescarga SCRIBA aquí: '+download+'\n\nGracias por apoyar SCRIBA.';
-    window.location.href='mailto:'+email+'?subject='+encodeURIComponent('Tu licencia de SCRIBA')+'&body='+encodeURIComponent(body);
-  }catch(e){alert('No se pudo aprobar la compra: '+e.message);}
-}
-
 /* ═══ NAVEGACIÓN ═══ */
 var currentPage = null;
 
@@ -2045,8 +1859,7 @@ function showPage(id) {
   if(id === 'recomendados') setTimeout(loadRecomendados, 200);
   if(id === 'noticias') setTimeout(loadConcursos, 200);
   if(id === 'descargas') setTimeout(loadDescargas, 200);
-  if(id === 'scriba') setTimeout(loadScribaProduct, 100);
-  if(id === 'admin'){ setTimeout(loadScribaAdmin, 200); setTimeout(loadAdminComments, 200); setTimeout(loadAdminBooks, 200); setTimeout(loadAdminMicros, 200); setTimeout(loadAdminNL, 200); setTimeout(loadAdminDescargas, 200); setTimeout(loadAdminObras, 200); }
+  if(id === 'admin'){ setTimeout(loadAdminComments, 200); setTimeout(loadAdminBooks, 200); setTimeout(loadAdminMicros, 200); setTimeout(loadAdminNL, 200); setTimeout(loadAdminDescargas, 200); setTimeout(loadAdminObras, 200); }
 
   var homeBtn = document.getElementById('btn-' + id);
   if(homeBtn) homeBtn.classList.add('active-section');
@@ -2231,7 +2044,7 @@ auth.onAuthStateChanged(function(user){
   var mreq=document.getElementById('micro-login-required');
   var mfrm=document.getElementById('micro-form-box');
   if(user){
-    var name=user.displayName||(user.email?user.email.split('@')[0]:'visitante');
+    var name=user.displayName||user.email.split('@')[0];
     btn.textContent='✦ '+name+' · Salir'; btn.onclick=doLogout;
     if(req) req.style.display='none'; if(frm) frm.style.display='block';
     if(mreq) mreq.style.display='none'; if(mfrm) mfrm.style.display='block';
@@ -2971,7 +2784,7 @@ function loadRecomendados(){
 var ADMIN_EMAIL='escritor.stan.e.s@gmail.com';
 function checkAdmin(user){
   var tab=document.getElementById('adminTab');
-  if(user&&user.email&&user.email.toLowerCase()===ADMIN_EMAIL){if(tab)tab.style.display='block';}
+  if(user&&user.email.toLowerCase()===ADMIN_EMAIL){if(tab)tab.style.display='block';}
   else{if(tab)tab.style.display='none';}
 }
 
@@ -3386,19 +3199,4 @@ function loadAdminObras() {
 
   window.addEventListener('load',function(){
     var btn=document.createElement('button');
-    btn.innerHTML='&#119070;';
-    btn.title='Activar o silenciar la música';
-    btn.setAttribute('aria-label','Activar o silenciar la música');
-    btn.style.cssText='position:fixed;right:18px;bottom:18px;z-index:1100;width:46px;height:46px;border:1px solid rgba(201,168,76,.5);border-radius:50%;background:rgba(15,15,24,.92);color:var(--gold);font-size:1.25rem;cursor:pointer;box-shadow:0 4px 18px #0008;';
-    btn.addEventListener('click',async function(){
-      init(); if(!AC) return;
-      if(AC.state==='suspended'){try{await AC.resume()}catch(e){return}}
-      if(!musicOn){muted=false;start();btn.innerHTML='&#128266;';}
-      else{muted=!muted;masterG.gain.setTargetAtTime(muted?0:0.42,AC.currentTime,.25);btn.innerHTML=muted?'&#119070;':'&#128266;';}
-    });
-    document.body.appendChild(btn);
-  });
-})();
-</script>
-</body>
-</html>
+    btn.innerHTML='&#119070;'; bt
